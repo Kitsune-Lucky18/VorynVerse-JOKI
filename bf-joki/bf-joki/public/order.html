@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Pesanan — BF Joki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-LML8vtKR61znmqYE"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">BF JOKI</a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">Pesanan Saya</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user" id="navUsername"></span>
+      <a href="#" id="navLogoutBtn" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="container">
+
+    <div id="orderFormSection">
+      <div class="section-head" style="text-align:left; margin-bottom:32px;">
+        <div class="section-eyebrow">Pesanan Baru</div>
+        <h2 style="font-size:26px;">Buat Pesanan Joki</h2>
+      </div>
+
+      <div class="order-layout">
+        <!-- FORM -->
+        <div class="card">
+          <form id="orderForm">
+            <div class="order-form-grid mb-16">
+              <div class="field">
+                <label for="levelFrom">Level Awal</label>
+                <input type="number" id="levelFrom" min="1" max="2749" value="1" required>
+              </div>
+              <div class="field">
+                <label for="levelTo">Level Target</label>
+                <select id="levelTo" required></select>
+              </div>
+            </div>
+
+            <div class="calc-preview mb-16">
+              <div class="calc-preview-row">
+                <span class="label">Total level</span>
+                <span class="value" id="previewTotal">-</span>
+              </div>
+              <div class="calc-preview-row">
+                <span class="label">Estimasi waktu</span>
+                <span class="value" id="previewEstimasi">-</span>
+              </div>
+              <div class="calc-preview-row total">
+                <span class="label">Harga</span>
+                <span class="value" id="previewHarga">-</span>
+              </div>
+            </div>
+
+            <div class="field mb-16">
+              <label for="robloxUsername">Username Roblox</label>
+              <input type="text" id="robloxUsername" required>
+            </div>
+
+            <div class="field mb-16">
+              <label for="robloxPassword">Password Roblox</label>
+              <div class="field-with-icon">
+                <input type="password" id="robloxPassword" required>
+                <button type="button" class="field-icon-btn" id="togglePw">Lihat</button>
+              </div>
+            </div>
+
+            <div class="field mb-16">
+              <label for="whatsapp">Nomor WhatsApp</label>
+              <input type="text" id="whatsapp" placeholder="08xxxxxxxxxx">
+            </div>
+
+            <div class="field mb-16">
+              <label for="notes">Catatan (opsional)</label>
+              <textarea id="notes" rows="3" placeholder="Contoh: main jam berapa saja, request khusus, dll"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btnBayar">Bayar dengan Midtrans Snap</button>
+          </form>
+        </div>
+
+        <!-- RINGKASAN -->
+        <div class="card">
+          <h3 style="margin-bottom:16px; font-size:16px;">Ringkasan Order</h3>
+          <div class="summary-list">
+            <div class="row"><span class="label">Level</span><span class="value" id="sumLevel">- → -</span></div>
+            <div class="row"><span class="label">Total</span><span class="value" id="sumTotal">-</span></div>
+            <div class="row"><span class="label">Estimasi</span><span class="value" id="sumEstimasi">-</span></div>
+            <div class="row total"><span class="label">Harga</span><span class="value" id="sumHarga">-</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUKSES -->
+    <div class="card success-box" id="successBox">
+      <div class="success-check">✓</div>
+      <h2>Pesanan Berhasil!</h2>
+      <p class="muted mt-8">Order ID: <b id="successOrderId" style="color:var(--cyan)"></b></p>
+      <p class="muted mt-16" id="successMessage">Silakan pilih metode pembayaran di popup Midtrans.</p>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/order.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

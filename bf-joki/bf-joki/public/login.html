@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — BF Joki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">BF JOKI</a>
+    <div class="nav-links">
+      <a href="index.html#calc">Hitung Harga</a>
+      <a href="index.html#cara-order">Cara Order</a>
+      <a href="index.html#pembayaran">Pembayaran</a>
+    </div>
+    <div class="nav-right">
+      <div id="navGuest" style="display:flex; gap:10px;">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="navUser" style="display:none; align-items:center; gap:14px;">
+        <span class="nav-user" id="navUsername"></span>
+        <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+        <a href="#" id="navLogoutBtn" class="btn btn-danger btn-sm">Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="orb" style="width:400px;height:400px;background:var(--cyan);top:0;left:-100px;"></div>
+  <div class="orb" style="width:400px;height:400px;background:var(--purple);bottom:0;right:-100px;"></div>
+
+  <div class="card auth-card fade-up">
+    <!-- STEP LENGKAPI PROFIL (muncul cuma buat akun Google baru yang belum punya username) -->
+    <div class="profile-step" id="profileStep">
+      <div class="auth-title">Satu Langkah Lagi</div>
+      <div class="auth-subtitle">Buat username buat akun kamu</div>
+      <div class="form-error" id="errorProfile"></div>
+
+      <div class="field">
+        <label for="profileUsername">Username (3-20 karakter, huruf/angka/underscore)</label>
+        <input type="text" id="profileUsername" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" title="Cuma huruf, angka, dan underscore" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="profileWhatsapp">Nomor WhatsApp</label>
+        <input type="text" id="profileWhatsapp" placeholder="08xxxxxxxxxx">
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnCompleteProfile">Selesai</button>
+    </div>
+
+    <div id="authTabsWrap">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="masuk">Masuk</button>
+        <button class="auth-tab" data-tab="daftar">Daftar</button>
+      </div>
+
+      <button type="button" class="btn-google" id="btnGoogle">
+        <svg class="google-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+          <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+          <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+          <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+        </svg>
+        Lanjutkan dengan Google
+      </button>
+
+      <div class="auth-divider">atau</div>
+
+    <!-- TAB MASUK -->
+    <form id="formMasuk" class="auth-form active">
+      <div class="auth-title">Selamat Datang</div>
+      <div class="auth-subtitle">Masuk untuk lanjut order joki kamu</div>
+      <div class="form-error" id="errorMasuk"></div>
+
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="btnMasuk">Masuk</button>
+    </form>
+
+    <!-- TAB DAFTAR -->
+    <form id="formDaftar" class="auth-form">
+      <div class="auth-title">Buat Akun</div>
+      <div class="auth-subtitle">Daftar sebentar, langsung bisa order</div>
+      <div class="form-error" id="errorDaftar"></div>
+
+      <div class="field">
+        <label for="regUsername">Username (3-20 karakter, huruf/angka/underscore)</label>
+        <input type="text" id="regUsername" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" title="Cuma huruf, angka, dan underscore" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="regPassword">Password (min 6 karakter)</label>
+        <input type="password" id="regPassword" required minlength="6" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="regWhatsapp">Nomor WhatsApp</label>
+        <input type="text" id="regWhatsapp" placeholder="08xxxxxxxxxx">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="btnDaftar">Daftar</button>
+    </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script>
+  initNavbarAuth();
+
+  // ===== Tab switching =====
+  const tabs = document.querySelectorAll('.auth-tab');
+  const forms = { masuk: document.getElementById('formMasuk'), daftar: document.getElementById('formDaftar') };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      Object.values(forms).forEach(f => f.classList.remove('active'));
+      forms[tab.dataset.tab].classList.add('active');
+    });
+  });
+
+  // Kalau ada ?tab=daftar di URL, buka tab daftar otomatis
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('tab') === 'daftar') {
+    document.querySelector('.auth-tab[data-tab="daftar"]').click();
+  }
+
+  function buildNextUrl(defaultPage) {
+    const next = params.get('next');
+    const from = params.get('from');
+    const to = params.get('to');
+    if (next === 'order' && from && to) {
+      return `order.html?from=${from}&to=${to}`;
+    }
+    return defaultPage;
+  }
+
+  function redirectAfterAuth(role) {
+    if (role === 'admin') {
+      window.location.href = 'admin.html';
+    } else {
+      window.location.href = buildNextUrl('dashboard.html');
+    }
+  }
+
+  // ===== Google Sign-In =====
+  document.getElementById('btnGoogle').addEventListener('click', async () => {
+    const btn = document.getElementById('btnGoogle');
+    btn.disabled = true;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Memproses...';
+
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      await firebase.auth().signInWithPopup(provider);
+
+      // Cek apakah user ini sudah punya profil (username) di Firestore
+      const meRes = await authFetch('/api/auth/me');
+      const meData = await meRes.json();
+
+      if (meData.logged && meData.user.username) {
+        // Sudah pernah daftar sebelumnya -> langsung masuk
+        redirectAfterAuth(meData.user.role);
+        return;
+      }
+
+      // User Google baru -> minta lengkapi username dulu
+      document.getElementById('authTabsWrap').style.display = 'none';
+      document.getElementById('profileStep').classList.add('show');
+    } catch (err) {
+      let msg = 'Gagal login dengan Google, coba lagi.';
+      if (err.code === 'auth/popup-closed-by-user') msg = 'Popup Google ditutup sebelum selesai.';
+      showToast(msg, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // ===== Lengkapi profil (khusus user baru dari Google Sign-In) =====
+  document.getElementById('btnCompleteProfile').addEventListener('click', async () => {
+    const errorBox = document.getElementById('errorProfile');
+    errorBox.classList.remove('show');
+
+    const username = document.getElementById('profileUsername').value.trim();
+    const whatsapp = document.getElementById('profileWhatsapp').value.trim();
+    const btn = document.getElementById('btnCompleteProfile');
+
+    if (username.length < 3) {
+      errorBox.textContent = 'Username minimal 3 karakter';
+      errorBox.classList.add('show');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+
+    try {
+      const checkRes = await fetch(`/api/auth/check-username/${encodeURIComponent(username)}`);
+      const checkData = await checkRes.json();
+      if (!checkRes.ok || !checkData.available) {
+        errorBox.textContent = checkData.reason || 'Username sudah dipakai';
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Selesai';
+        return;
+      }
+
+      const res = await authFetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, whatsapp })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorBox.textContent = data.error || 'Gagal menyimpan profil';
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Selesai';
+        return;
+      }
+
+      redirectAfterAuth(data.user.role);
+    } catch (err) {
+      errorBox.textContent = 'Terjadi kesalahan, coba lagi.';
+      errorBox.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Selesai';
+    }
+  });
+
+  // ===== Login submit (Firebase Auth) =====
+  document.getElementById('formMasuk').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorBox = document.getElementById('errorMasuk');
+    errorBox.classList.remove('show');
+
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const btn = document.getElementById('btnMasuk');
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+
+    try {
+      // 1. Username -> email (Firebase Auth login-nya pakai email)
+      const resolveRes = await fetch(`/api/auth/resolve-username/${encodeURIComponent(username)}`);
+      const resolveData = await resolveRes.json();
+      if (!resolveRes.ok) {
+        errorBox.textContent = 'Username atau password salah';
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+        return;
+      }
+
+      // 2. Login ke Firebase Auth
+      await firebase.auth().signInWithEmailAndPassword(resolveData.email, password);
+
+      // 3. Ambil profil (role, dll) dari backend
+      const meRes = await authFetch('/api/auth/me');
+      const meData = await meRes.json();
+
+      if (!meData.logged) {
+        errorBox.textContent = 'Gagal memuat profil, coba lagi.';
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+        return;
+      }
+
+      redirectAfterAuth(meData.user.role);
+    } catch (err) {
+      errorBox.textContent = 'Username atau password salah';
+      errorBox.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Masuk';
+    }
+  });
+
+  // ===== Register submit (Firebase Auth + simpan profil ke Firestore lewat backend) =====
+  document.getElementById('formDaftar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorBox = document.getElementById('errorDaftar');
+    errorBox.classList.remove('show');
+
+    const username = document.getElementById('regUsername').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const whatsapp = document.getElementById('regWhatsapp').value.trim();
+    const btn = document.getElementById('btnDaftar');
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+
+    try {
+      // 1. Cek username belum dipakai SEBELUM bikin akun Firebase Auth
+      const checkRes = await fetch(`/api/auth/check-username/${encodeURIComponent(username)}`);
+      const checkData = await checkRes.json();
+      if (!checkRes.ok || !checkData.available) {
+        errorBox.textContent = checkData.reason || 'Username sudah dipakai';
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Daftar';
+        return;
+      }
+
+      // 2. Bikin akun di Firebase Auth
+      await firebase.auth().createUserWithEmailAndPassword(email, password);
+
+      // 3. Simpan profil (username, whatsapp, role) ke Firestore lewat backend
+      const res = await authFetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, whatsapp })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorBox.textContent = data.error || 'Gagal daftar';
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Daftar';
+        return;
+      }
+
+      redirectAfterAuth(data.user.role);
+    } catch (err) {
+      let msg = 'Terjadi kesalahan, coba lagi.';
+      if (err.code === 'auth/email-already-in-use') msg = 'Email sudah dipakai';
+      else if (err.code === 'auth/weak-password') msg = 'Password minimal 6 karakter';
+      else if (err.code === 'auth/invalid-email') msg = 'Format email tidak valid';
+      errorBox.textContent = msg;
+      errorBox.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Daftar';
+    }
+  });
+</script>
+</body>
+</html>

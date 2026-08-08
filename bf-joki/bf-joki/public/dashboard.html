@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — BF Joki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">BF JOKI</a>
+    <div class="nav-links">
+      <a href="index.html#calc">Hitung Harga</a>
+      <a href="index.html#cara-order">Cara Order</a>
+      <a href="index.html#pembayaran">Pembayaran</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user" id="navUsername"></span>
+      <a href="#" id="navLogoutBtn" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="orb" style="width:400px;height:400px;background:var(--cyan);top:60px;right:-100px;"></div>
+  <div class="container">
+    <div class="welcome-title" id="welcomeTitle">Halo!</div>
+    <div class="welcome-sub">Selamat datang kembali di BF Joki.</div>
+
+    <div class="dash-grid">
+      <a href="order.html" class="card card-hover dash-action-card fade-up">
+        <div class="icon">🎮</div>
+        <h3>Buat Pesanan Baru</h3>
+        <p>Pilih level dan mulai joki</p>
+      </a>
+      <a href="orders.html" class="card card-hover dash-action-card fade-up" style="animation-delay:0.1s">
+        <div class="icon">📋</div>
+        <h3>Riwayat Pesanan</h3>
+        <p>Pantau status joki kamu</p>
+      </a>
+      <a href="#" id="logoutCard" class="card card-hover dash-action-card fade-up" style="animation-delay:0.2s">
+        <div class="icon">🚪</div>
+        <h3>Logout</h3>
+        <p>Keluar dari akun kamu</p>
+      </a>
+    </div>
+
+    <div class="section-head" style="text-align:left; margin-bottom:24px;">
+      <div class="section-eyebrow">Ringkasan</div>
+      <h2 style="font-size:22px;">Aktivitas Kamu</h2>
+    </div>
+
+    <div class="summary-grid">
+      <div class="card summary-card">
+        <div class="num" id="totalOrders">0</div>
+        <div class="label">Total Pesanan</div>
+      </div>
+      <div class="card summary-card">
+        <div class="num" id="lastOrderId">-</div>
+        <div class="label">Pesanan Terakhir</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script>
+  (async function () {
+    const user = await protectPage();
+    if (!user) return;
+
+    document.getElementById('navUsername').textContent = user.username;
+    document.getElementById('welcomeTitle').textContent = `Halo, ${user.username}!`;
+
+    document.getElementById('navLogoutBtn').addEventListener('click', (e) => { e.preventDefault(); logout(); });
+    document.getElementById('logoutCard').addEventListener('click', (e) => { e.preventDefault(); logout(); });
+
+    try {
+      const res = await authFetch('/api/orders');
+      const orders = await res.json();
+      document.getElementById('totalOrders').textContent = orders.length;
+      document.getElementById('lastOrderId').textContent = orders.length ? orders[0].order_id : '-';
+    } catch (err) {
+      showToast('Gagal memuat ringkasan pesanan', 'error');
+    }
+  })();
+</script>
+</body>
+</html>

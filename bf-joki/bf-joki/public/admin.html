@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — BF Joki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">BF JOKI ADMIN</a>
+    <div class="nav-right">
+      <span class="nav-user" id="navUsername"></span>
+      <a href="#" id="navLogoutBtn" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="section-head" style="text-align:left; margin-bottom:24px;">
+      <div class="section-eyebrow">Panel Admin</div>
+      <h2 style="font-size:26px;">Kelola Pesanan</h2>
+    </div>
+
+    <div class="admin-stats">
+      <div class="card admin-stat-card">
+        <div class="num" id="statTotal">0</div>
+        <div class="label">Total Pesanan</div>
+      </div>
+      <div class="card admin-stat-card">
+        <div class="num" id="statWaitingPayment">0</div>
+        <div class="label">Menunggu Pembayaran</div>
+      </div>
+      <div class="card admin-stat-card">
+        <div class="num" id="statProcessing">0</div>
+        <div class="label">Sedang Diproses</div>
+      </div>
+      <div class="card admin-stat-card">
+        <div class="num" id="statRevenue">Rp 0</div>
+        <div class="label">Total Pendapatan</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="Semua">Semua</button>
+      <button class="filter-btn" data-filter="Menunggu Pembayaran">Menunggu Pembayaran</button>
+      <button class="filter-btn" data-filter="Menunggu Verifikasi">Menunggu Verifikasi</button>
+      <button class="filter-btn" data-filter="Sedang Diproses">Sedang Diproses</button>
+      <button class="filter-btn" data-filter="Selesai">Selesai</button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Buyer</th>
+            <th>Roblox</th>
+            <th>Password</th>
+            <th>Level</th>
+            <th>Total</th>
+            <th>Harga</th>
+            <th>Metode</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal bukti transfer -->
+<div class="modal-overlay" id="proofModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeProofModal">✕</button>
+    <h3 class="mb-16">Bukti Transfer</h3>
+    <img id="proofImage" src="" alt="Bukti transfer" style="border-radius:10px; width:100%;">
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

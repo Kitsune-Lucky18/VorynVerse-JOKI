@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BF Joki — Jasa Joki Blox Fruits Roblox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">BF JOKI</a>
+    <div class="nav-links">
+      <a href="#calc">Hitung Harga</a>
+      <a href="#cara-order">Cara Order</a>
+      <a href="#pembayaran">Pembayaran</a>
+    </div>
+    <div class="nav-right">
+      <div id="navGuest" style="display:flex; gap:10px;">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="navUser" style="display:none; align-items:center; gap:14px;">
+        <span class="nav-user" id="navUsername"></span>
+        <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+        <a href="#" id="navLogoutBtn" class="btn btn-danger btn-sm">Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="orb" style="width:500px;height:500px;background:var(--cyan);top:-100px;right:-100px;"></div>
+  <div class="orb" style="width:400px;height:400px;background:var(--purple);bottom:0;left:-100px;"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge"><span class="dot-blink"></span> Online 24/7</div>
+      <h1>Jasa Joki Blox Fruits <span class="accent">Sesukamu</span></h1>
+      <p>Naikin level Blox Fruits kamu tanpa capek grinding. Cepat, aman, dan harganya jelas dari awal — tinggal pilih level target, bayar, selesai.</p>
+      <a href="#calc" class="btn btn-primary">Hitung Harga ↓</a>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Order</div>
+        </div>
+        <div>
+          <div class="stat-num">99%</div>
+          <div class="stat-label">Puas</div>
+        </div>
+        <div>
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Online</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calc">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Kalkulator</div>
+      <h2>Kalkulator Harga Joki</h2>
+      <p>Pilih level awal dan target, harga muncul otomatis.</p>
+    </div>
+
+    <div class="card calc-box fade-up">
+      <div class="calc-grid">
+        <div class="field">
+          <label for="calcFrom">Level Awal</label>
+          <input type="number" id="calcFrom" min="1" max="2749" value="1">
+        </div>
+        <div class="field">
+          <label for="calcTo">Level Target</label>
+          <select id="calcTo"></select>
+        </div>
+      </div>
+
+      <div class="calc-preview">
+        <div class="calc-preview-row">
+          <span class="label">Total level naik</span>
+          <span class="value" id="calcTotalLevel">-</span>
+        </div>
+        <div class="calc-preview-row">
+          <span class="label">Estimasi</span>
+          <span class="value" id="calcEstimasi">-</span>
+        </div>
+        <div class="calc-preview-row">
+          <span class="label">Harga per level</span>
+          <span class="value">Rp 40</span>
+        </div>
+        <div class="calc-preview-row total">
+          <span class="label">Total harga</span>
+          <span class="value" id="calcHarga">-</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="calcOrderBtn">Pesan Sekarang →</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cara-order">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Alur</div>
+      <h2>Cara Order</h2>
+      <p>Cuma 4 langkah, semuanya online.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="card card-hover step-card fade-up" style="animation-delay:0.05s">
+        <div class="step-num">01</div>
+        <h3>Pilih Level</h3>
+        <p>Tentuin level awal dan target lewat kalkulator harga.</p>
+      </div>
+      <div class="card card-hover step-card fade-up" style="animation-delay:0.15s">
+        <div class="step-num">02</div>
+        <h3>Isi Data</h3>
+        <p>Masukkan akun Roblox dan kontak WhatsApp kamu.</p>
+      </div>
+      <div class="card card-hover step-card fade-up" style="animation-delay:0.25s">
+        <div class="step-num">03</div>
+        <h3>Bayar</h3>
+        <p>Bayar lewat Midtrans Snap, pilih metode favorit kamu.</p>
+      </div>
+      <div class="card card-hover step-card fade-up" style="animation-delay:0.35s">
+        <div class="step-num">04</div>
+        <h3>Selesai!</h3>
+        <p>Kami proses joki, kamu tinggal pantau progress di dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pembayaran">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Pembayaran</div>
+      <h2>Metode Bayar</h2>
+      <p>Fleksibel, tinggal pilih yang paling gampang buat kamu.</p>
+    </div>
+
+    <div class="pay-grid">
+      <div class="card card-hover pay-card fade-up"><div class="icon">🏪</div><span>Alfamart</span></div>
+      <div class="card card-hover pay-card fade-up"><div class="icon">🏬</div><span>Indomaret</span></div>
+      <div class="card card-hover pay-card fade-up"><div class="icon">📱</div><span>QRIS</span></div>
+      <div class="card card-hover pay-card fade-up"><div class="icon">💳</div><span>DANA</span></div>
+      <div class="card card-hover pay-card fade-up"><div class="icon">🏦</div><span>Bank Transfer</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  BF Joki — Jasa Joki Blox Fruits Terpercaya 2025
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/chat.js"></script>
+<script>
+  initNavbarAuth();
+
+  // stagger fade-up animation
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    if (!el.style.animationDelay) el.style.animationDelay = (i * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
